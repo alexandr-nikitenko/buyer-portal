@@ -6,14 +6,13 @@
     15px/1.5 'Inter Variable',
     Arial,
     sans-serif;
-  color: #14233b;
-  background: #f4f6fa;
-  --muted: #5e6d84;
-  --line: #e2e7ef;
-  --blue: #1958e6;
-  --ink: #14233b;
-  --pad: 28px;
-  --soft: #ecf3ff;
+  color: #192725;
+  background: white;
+  --muted: #60706e;
+  --line: #dee5e3;
+  --green: #00694f;
+  --surface: #f4f7f6;
+  --ink: #172624;
 }
 body,
 h1,
@@ -39,7 +38,7 @@ a {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  font-weight: 520;
+  font-weight: 510;
   text-decoration: none;
   transition:
     background 0.16s,
@@ -50,11 +49,11 @@ a {
 }
 button:hover,
 a:hover {
-  color: var(--blue);
+  color: var(--green);
 }
 :focus-visible {
-  outline: 3px solid #5994ff;
-  outline-offset: 2px;
+  outline: 2px solid #229177;
+  outline-offset: 3px;
 }
 [hidden] {
   display: none !important;
@@ -70,120 +69,109 @@ svg {
   clip-path: inset(50%);
 }
 .wrap {
-  width: min(1216px, 92%);
+  width: min(1216px, 90%);
   margin: auto;
 }
 header {
-  background: white;
   border-bottom: 1px solid var(--line);
 }
 .bar,
 .brand,
 .heading,
-.bill,
 .tools,
 .search,
 .download,
-#filters,
-.subtotal {
+.subtotal,
+.price {
   display: flex;
   align-items: center;
 }
 .bar {
-  height: 76px;
+  height: 72px;
 }
 .brand {
   font-size: 23px;
-  font-weight: 720;
-  letter-spacing: -1px;
-  gap: 10px;
+  font-weight: 700;
+  letter-spacing: -0.98px;
+  gap: 5px;
+}
+.brand img {
+  width: 37px;
 }
 .caption {
-  margin-left: 22px;
-  border-left: 1px solid #d6deea;
-  padding-left: 22px;
+  margin-left: 21px;
+  border-left: 1px solid #d5deda;
+  padding-left: 21px;
   color: var(--muted);
   font-size: 14px;
-}
-#company,
-.switcher,
-.search {
-  margin-left: auto;
 }
 #company {
+  margin-left: auto;
   font-size: 14px;
-  gap: 11px;
+  min-height: 44px;
 }
-.avatar {
-  display: grid;
-  place-items: center;
-  background: var(--soft);
-  color: #204fc0;
-  font-size: 13px;
-  font-weight: 620;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-}
-#company svg,
-.switcher svg:last-child {
-  width: 16px;
+#company svg {
   color: var(--muted);
 }
-.heading {
-  padding: 32px 0 24px;
-  gap: 10px;
+#company svg:last-child,
+#demo svg {
+  width: 15px;
+}
+.mobile-company {
+  display: none;
 }
 h1,
 h2,
 h3 {
   font-weight: 620;
-  letter-spacing: -0.036em;
-  line-height: 1.24;
+  letter-spacing: -0.025em;
+  line-height: 1.28;
 }
 h1 {
-  font-size: 32px;
+  font-size: 34px;
+  letter-spacing: -0.045em;
 }
 h2 {
-  font-size: 21px;
+  font-size: 20px;
 }
 #copy {
-  color: #74839a;
-  padding: 6px;
-  border-radius: 7px;
+  color: #73817e;
+  width: 36px;
+  height: 36px;
+  margin-left: 4px;
+}
+#copy svg {
+  width: 18px;
 }
 #copy:hover {
-  background: #e8eef9;
-  color: var(--blue);
+  color: var(--green);
 }
 .switcher {
   position: relative;
+  margin-left: 24px;
   z-index: 3;
 }
 #demo,
 .search,
-.preview {
-  border: 1px solid #d9e0ea;
-  border-radius: 10px;
+#export {
+  border: 1px solid #d6dfdc;
+  border-radius: 7px;
   background: white;
-  color: #34445c;
+  color: #40504e;
 }
 #demo {
-  height: 40px;
-  padding: 0 13px;
-  font-size: 14px;
-  gap: 9px;
+  height: 34px;
+  padding: 0 12px;
+  font-size: 13px;
+  font-weight: 480;
 }
 #demo:hover,
-.preview:hover {
-  background: var(--soft);
-  color: var(--blue);
+#export:hover {
+  background: var(--surface);
+  color: var(--green);
 }
-#demo[aria-expanded='true'] svg:last-child {
+#demo[aria-expanded='true'] svg {
   transform: rotate(180deg);
-}
-#demo svg:first-child {
-  width: 18px;
 }
 #scenarios {
   position: absolute;
@@ -192,41 +180,37 @@ h2 {
   width: 256px;
   background: #fff;
   border: 1px solid var(--line);
-  border-radius: 14px;
-  padding: 7px;
+  border-radius: 10px;
+  padding: 6px;
   box-shadow: 0 12px 32px #162c541c;
   font-size: 14px;
 }
 #scenarios strong {
   display: block;
   color: var(--muted);
-  font-weight: 500;
+  font-weight: 480;
   padding: 8px 12px;
+  font-size: 13px;
 }
 #scenarios button {
   width: 100%;
   padding: 11px 12px;
   justify-content: space-between;
-  border-radius: 8px;
+  border-radius: 4px;
 }
 #scenarios button:hover {
-  background: #f6f8fc;
+  background: var(--surface);
 }
 #scenarios button[aria-pressed='true'] {
-  color: var(--blue);
-  background: var(--soft);
+  color: var(--green);
+  background: #e2f2eb;
 }
 #scenarios button[aria-pressed='false'] svg {
   visibility: hidden;
 }
-.card {
-  background: #fff;
-  border: 1px solid var(--line);
-  border-radius: 18px;
-  box-shadow: 0 2px 3px #1a305003;
-}
 #details {
-  padding: var(--pad);
+  padding: 34px 0;
+  border-top: 1px solid var(--line);
 }
 dl {
   display: flex;
@@ -237,18 +221,21 @@ dl {
   margin-top: 24px;
 }
 dt,
-dialog small {
+.position-label {
   font-size: 13px;
   color: var(--muted);
 }
+.position-label {
+  margin-bottom: 12px;
+}
 dd {
-  margin-top: 4px;
-  font-weight: 530;
+  margin-top: 5px;
+  font-weight: 510;
   overflow-wrap: anywhere;
 }
 footer {
-  text-align: center;
-  padding: 26px 0 32px;
+  padding: 22px 0 30px;
+  border-top: 1px solid var(--line);
   color: var(--muted);
   font-size: 13px;
 }
@@ -257,17 +244,17 @@ body:has(dialog[open]) {
 }
 dialog {
   border: none;
-  border-radius: 18px;
-  width: min(92%, 480px);
+  border-radius: 12px;
+  width: min(92%, 510px);
   padding: 30px;
   color: inherit;
   max-height: 90dvh;
 }
 dialog::backdrop {
-  background: #13264560;
+  background: #0d241f66;
 }
 dialog h2 {
-  margin-right: 28px;
+  margin-right: 26px;
 }
 dialog form button {
   position: absolute;
@@ -276,31 +263,24 @@ dialog form button {
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background: #f2f5fa;
+}
+dialog form button:hover {
+  background: var(--surface);
 }
 dialog dl {
   display: grid;
-  gap: 12px;
+  gap: 0;
 }
 dialog dl div {
   display: grid;
   grid-template-columns: 39% 1fr;
   align-items: baseline;
   gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
 }
 dialog dd {
   margin: 0;
-}
-.illustration {
-  text-align: center;
-}
-.illustration img {
-  width: 136px;
-  height: 136px;
-}
-dialog small {
-  display: block;
-  margin-top: 24px;
 }
 #notice:not(:empty) {
   position: fixed;
@@ -310,7 +290,7 @@ dialog small {
   padding: 12px 18px;
   font-size: 14px;
   white-space: nowrap;
-  border-radius: 12px;
-  background: #14233b;
+  border-radius: 6px;
+  background: var(--ink);
   color: white;
 }

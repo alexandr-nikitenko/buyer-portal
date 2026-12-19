@@ -63,3 +63,11 @@ test('Исходный PDF не изменён', () => {
     '2ef1a0789df8505bd1e3615409a79b0af3f1978f07ba7931021730a383d8c7fd',
   )
 })
+
+test('Выгрузка не подменяет пропущенную цену нулём и не исполняет формулы', async () => {
+  const { asCsv } = await import('../src/csv.js')
+  const csv = asCsv([{ ...order.items.at(-1), clientName: '=2+2' }, order.items[0]])
+  assert.ok(csv.includes("'=2+2"))
+  assert.ok(csv.includes('"шт.";"";"";"";"В подборе"'))
+  assert.ok(csv.includes('"2038,00";"16304,00"'))
+})

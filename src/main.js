@@ -4,6 +4,7 @@ import './overview.css'
 import './positions.css'
 import './responsive.css'
 import { scenarios, snapshot, filterItems } from './model.js'
+import { exportRows } from './csv.js'
 import { icon } from './icons.js'
 import { filters, invoice, payerDetails, productDetails, table, tracking } from './views.js'
 
@@ -17,6 +18,8 @@ let state, filter, order, timer
 function renderItems() {
   const items = filterItems(state.items, filter, search.value)
   el('results').innerHTML = table(items, state)
+  el('export').disabled = items.length === 0
+  el('export').onclick = () => exportRows(items, order.number)
   el('found').textContent = `Найдено позиций: ${items.length}`
   el('clear').hidden = !search.value
 }
@@ -91,6 +94,9 @@ function init() {
   document.addEventListener('click', (event) => {
     if (!event.target.closest('.switcher')) showMenu(false)
   })
+  document.addEventListener('focusin', (event) => {
+    if (!event.target.closest('.switcher')) showMenu(false)
+  })
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && !menu.hidden) {
       showMenu(false)
@@ -100,6 +106,13 @@ function init() {
   el('filters').onclick = (event) => {
     const button = event.target.closest('button')
     if (button) selectFilter(button.dataset.filter)
+  }
+  el('tracking').onclick = (event) => {
+    if (!event.target.closest('#pendingItem')) return
+    search.value = ''
+    selectFilter('pending')
+    el('filters').querySelector('[aria-pressed=true]').focus({ preventScroll: true })
+    el('filters').scrollIntoView({ block: 'start' })
   }
   search.oninput = renderItems
   el('clear').onclick = () => {
