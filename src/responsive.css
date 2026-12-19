@@ -1,22 +1,43 @@
-@media (max-width: 1150px) {
-  :root {
-    --pad: 21px;
-  }
+@media (max-width: 1260px) {
   .wrap {
-    width: 94%;
+    width: 93%;
   }
   .overview {
-    grid-template-columns: 1.72fr 1fr;
-    gap: 15px;
+    gap: 4%;
+    grid-template-columns: minmax(0, 1fr) 405px;
+  }
+  #invoice {
+    padding: 20px;
+  }
+  .paper img {
+    width: 90px;
+  }
+  th,
+  td {
+    padding-inline: 9px;
   }
   li {
     font-size: 12px;
+    gap: 5px;
   }
-  td,
-  th {
-    padding-inline: 7px;
+  ol {
+    gap: 7px;
   }
-  th:nth-child(6),
+}
+@media (max-width: 1100px) {
+  .overview {
+    grid-template-columns: minmax(0, 1fr) 310px;
+  }
+  .paper {
+    display: none;
+  }
+  .overview {
+    padding: 30px 0;
+  }
+  h1 {
+    font-size: 30px;
+  }
+  th:nth-child(7),
   .eta {
     padding-left: 16px;
   }
@@ -24,58 +45,65 @@
     padding-right: 10px;
     width: 28px;
   }
-  .offer img {
-    width: 46px;
-    height: 46px;
+  #filters {
+    gap: 20px;
   }
-  .offer div {
-    margin-left: 55px;
+  #filters button {
+    font-size: 14px;
+  }
+  .search {
+    width: 225px;
   }
 }
-@media (max-width: 980px) {
+@media (max-width: 960px) {
   .overview {
     grid-template-columns: 1fr;
+    gap: 22px;
   }
-  .pipes {
-    height: 158px;
+  #tracking p {
+    max-width: none;
+  }
+  ol {
+    max-width: 660px;
+    margin: 20px 0;
+  }
+  li {
+    font-size: 14px;
   }
   #invoice {
-    display: grid;
-    grid-template-columns: 1fr minmax(270px, 37%);
-    column-gap: 24px;
-    align-items: center;
-    padding: 20px var(--pad);
+    display: block;
+    padding: 18px 22px;
   }
   .bill {
-    justify-content: start;
-    gap: 12px;
-  }
-  .total {
-    margin-top: 5px;
-    font-size: 29px;
-  }
-  #invoice p {
-    margin: 4px 0 0;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 0 12px;
   }
   .download {
-    grid-area: 1/2/3/3;
+    grid-area: 1/2/4/3;
+    margin-top: 0;
   }
-  #invoice small {
-    grid-area: 3/2;
-    margin-top: 4px;
+  .total {
+    font-size: 26px;
   }
   .caption {
     display: none;
   }
-  .heading {
-    padding: 22px 0;
+  #filters {
+    gap: 14px;
   }
-  h1 {
-    font-size: 28px;
+  #filters button {
+    font-size: 13px;
   }
-  .list,
-  #details {
-    margin-top: 16px;
+  .count {
+    font-size: 13px;
+  }
+  .search {
+    width: 212px;
+  }
+  #export {
+    padding: 0 10px;
   }
   thead {
     display: none;
@@ -88,7 +116,7 @@
     display: grid;
     grid-template-columns: 1fr 1fr 1fr;
     gap: 14px;
-    padding: 20px var(--pad);
+    padding: 20px 0;
     border-top: 1px solid var(--line);
     position: relative;
   }
@@ -99,18 +127,22 @@
     width: auto;
     border: 0;
   }
+  .idx {
+    display: none;
+  }
   .offer,
   .request,
   .eta {
     grid-column: 1/-1;
   }
   .offer {
-    padding-right: 25px !important;
+    grid-row: 1;
+    padding-right: 24px;
   }
   .arrow {
     position: absolute;
-    right: 14px;
-    top: 32px;
+    right: 0;
+    top: 20px;
     width: 18px;
   }
   .request,
@@ -120,180 +152,198 @@
   }
   td small {
     display: block;
-    font-weight: 430;
+    font-weight: 410;
     color: var(--muted);
     font-size: 13px;
   }
   .request small,
   .eta small {
-    width: 88px;
+    width: 76px;
     flex-shrink: 0;
   }
   .numeric {
     text-align: left;
   }
+  .amount {
+    text-align: right;
+  }
+  .numeric:nth-child(5) {
+    text-align: center;
+  }
   .missing {
     grid-column: span 2;
   }
-  .offer img {
-    width: 52px;
-    height: 52px;
-  }
-  .offer div {
-    margin-left: 66px;
-  }
   .product {
-    font-size: 15px;
+    font-size: 16px;
+    font-weight: 575;
+  }
+  .tools {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 780px) {
+  #filters .wide,
+  .switcher .wide {
+    display: none;
+  }
+  .tools {
+    gap: 10px;
+  }
+  #filters {
+    order: 3;
+    flex: 0 0 100%;
+    gap: 24px;
+  }
+  #filters button {
+    min-height: 44px;
+    font-size: 14px;
+  }
+  .search {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    font-size: 16px;
+  }
+  .search,
+  #export {
+    min-height: 42px;
+  }
+  .switcher {
+    margin-left: 15px;
+  }
+  .bar {
+    height: 64px;
+  }
+  li {
+    font-size: 12px;
   }
 }
 @media (max-width: 640px) {
-  :root {
-    --pad: 17px;
-  }
   .wrap {
-    width: calc(100% - 28px);
+    width: calc(100% - 36px);
   }
   .bar {
-    height: 60px;
+    height: 58px;
   }
   .brand {
-    font-size: 20px;
-    gap: 7px;
+    font-size: 19px;
+    gap: 3px;
+    letter-spacing: -0.7px;
   }
   .brand img {
-    width: 28px;
-    height: 28px;
+    width: 30px;
   }
   #company {
-    gap: 5px;
+    gap: 4px;
+    font-size: 13px;
   }
   #companyName,
-  .wide,
-  #copy {
+  #company svg:first-child {
     display: none;
   }
-  .heading {
-    gap: 0;
-    padding: 20px 0 16px;
+  .mobile-company {
+    display: inline;
   }
-  h1 {
-    font-size: clamp(18px, 5.55vw, 25px);
+  .switcher {
+    margin-left: 12px;
   }
   #demo {
-    gap: 6px;
-    height: 36px;
-    font-size: 13px;
-    padding: 0 9px;
-  }
-  #demo svg:first-child {
-    width: 16px;
+    gap: 4px;
+    height: 32px;
+    font-size: 12px;
+    padding: 0 8px;
   }
   .overview {
-    gap: 12px;
+    padding: 24px 0;
+    gap: 18px;
   }
-  .card {
-    border-radius: 15px;
+  h1 {
+    font-size: 26px;
   }
-  .summary {
-    padding: var(--pad);
-    padding-top: 23px;
+  #tracking h2,
+  h2 {
+    font-size: 17px;
   }
-  .summary h2 {
-    font-size: 20px;
-    max-width: 68%;
-    min-height: 50px;
-    display: flex;
-    align-items: center;
-  }
-  .pipes {
-    width: 32%;
-    right: 2%;
-    top: 4px;
-    height: 78px;
-    transform: none;
-  }
-  .summary p {
+  #tracking p {
     font-size: 14px;
-    max-width: 100%;
+    line-height: 1.55;
   }
   ol {
-    padding: 17px 5px;
-    position: relative;
+    gap: 0;
+    margin: 20px 0;
   }
   li {
-    font-size: clamp(9px, 2.7vw, 12px);
+    font-size: clamp(10px, 2.85vw, 13px);
     letter-spacing: -0.02em;
+    display: grid;
+    justify-items: center;
+    gap: 6px;
+    position: relative;
+    flex: 1;
+  }
+  li:last-child {
+    flex: 1;
   }
   li:nth-child(3) {
-    flex: 1.36;
+    flex: 1.38;
   }
-  li span {
-    width: 22px;
-    height: 22px;
-    font-size: 11px;
+  li:not(:first-child)::before,
+  li:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    top: 7px;
+    height: 1px;
+    width: calc(50% - 13px);
+    margin: 0;
   }
-  li:not(:first-child):before {
-    top: 10px;
-    width: calc(100% - 27px);
-    right: calc(50% + 14px);
+  li:not(:last-child)::after {
+    right: 0;
   }
-  li:nth-child(3):before {
-    width: calc(87% - 27px);
+  li:not(:first-child)::before {
+    left: 0;
+    background: #ccd7d3;
   }
-  li:nth-child(4):before {
-    width: calc(118% - 27px);
+  li.done + li::before {
+    background: var(--green);
   }
   #invoice {
+    padding: 17px;
     display: flex;
-    align-items: stretch;
-    padding: var(--pad);
   }
   .bill {
-    justify-content: space-between;
-    gap: 6px;
+    display: block;
   }
-  .bill h2 {
-    font-size: 14px;
+  .price {
+    gap: 10px;
+    margin: 6px 0 4px;
   }
   .total {
-    margin: 9px 0 2px;
+    font-size: 25px;
   }
-  #invoice p {
-    font-size: 13px;
+  .payment {
+    font-size: 12px;
   }
   .download {
-    margin-top: 15px;
+    margin-top: 14px;
   }
-  #invoice small {
-    margin-top: 9px;
+  .paper {
+    display: flex;
   }
-  .tools {
-    flex-direction: column;
-    align-items: stretch;
-    padding: var(--pad) var(--pad) 0;
-    gap: 13px;
+  .paper img {
+    width: 80px;
   }
-  h2 {
-    font-size: 19px;
-  }
-  .search {
-    width: 100%;
-    font-size: 16px;
-    min-height: 42px;
+  .download a {
+    height: 42px;
   }
   #filters {
-    gap: 15px;
-    justify-content: flex-start;
+    justify-content: space-between;
+    gap: 0;
   }
   #filters button {
     font-size: 13px;
-    gap: 4px;
-    white-space: nowrap;
   }
-  #filters span {
-    font-size: 11px;
-    min-width: 16px;
-    padding: 1px 4px;
+  .count {
+    margin-left: 0;
   }
   .subtotal {
     justify-content: space-between;
@@ -301,14 +351,8 @@
     gap: 8px;
   }
   .subtotal strong {
-    font-size: 18px;
+    font-size: 17px;
     white-space: nowrap;
-  }
-  .amount {
-    text-align: right;
-  }
-  .numeric:nth-child(4) {
-    text-align: center;
   }
   dl {
     display: grid;
@@ -330,45 +374,63 @@
     font-size: 12px;
   }
 }
-@media (max-width: 380px) {
-  :root {
-    --pad: 13px;
-  }
-  .wrap {
-    width: calc(100% - 20px);
-  }
-  #filters {
-    gap: 9px;
-  }
-  #filters button {
-    font-size: 12px;
-  }
-  #filters span {
+@media (max-width: 430px) {
+  .paper {
     display: none;
   }
-  .summary h2 {
-    font-size: 18px;
+  .bill {
+    width: 100%;
   }
-  .bill h2 {
+  .primary {
+    flex: 1;
+  }
+  .download {
+    gap: 24px;
+    padding-right: 10px;
+  }
+}
+@media (max-width: 370px) {
+  .wrap {
+    width: calc(100% - 26px);
+  }
+  .brand {
+    font-size: 17px;
+  }
+  .brand img {
+    width: 25px;
+  }
+  .switcher {
+    margin-left: 8px;
+  }
+  #demo {
+    padding: 0 5px;
+  }
+  #filters button,
+  .count {
+    font-size: 12px;
+  }
+  .search {
+    font-size: 16px;
+    gap: 5px;
+    padding: 0 8px;
+  }
+  .search input::placeholder {
     font-size: 13px;
-  }
-  .payment {
-    font-size: 11px;
   }
   tbody tr {
     gap: 12px 5px;
-  }
-  td small {
-    font-size: 12px;
   }
   .numeric {
     font-size: 13px;
   }
   .request small,
   .eta small {
-    width: 68px;
+    width: 64px;
   }
-  #demo svg:first-child {
-    display: none;
+  .numeric small {
+    font-size: 12px;
+  }
+  li {
+    font-size: 9px;
   }
 }

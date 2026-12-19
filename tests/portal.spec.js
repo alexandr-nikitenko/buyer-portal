@@ -99,15 +99,15 @@ test('Реквизиты, карточка товара и возврат наз
   await expect(page.locator('tbody tr')).toHaveCount(10)
 })
 
-test('Скачивание исходного PDF, просмотр в отдельной вкладке', async ({ page }) => {
+test('Скачивание новой печатной формы, просмотр в отдельной вкладке', async ({ page }) => {
   const [file] = await Promise.all([page.waitForEvent('download'), press(page.locator('.primary'))])
-  expect(file.suggestedFilename()).toBe('invoice-demo.pdf')
-  expect(readFileSync(await file.path()).equals(readFileSync('public/invoice-demo.pdf'))).toBe(true)
+  expect(file.suggestedFilename()).toBe('schet-DEMO-853933.pdf')
+  expect(readFileSync(await file.path()).equals(readFileSync('public/schet-DEMO-853933.pdf'))).toBe(true)
   const link = page.getByRole('link', { name: 'Открыть PDF в новой вкладке' })
   await expect(link).toHaveAttribute('target', '_blank')
   const pdf = await page.request.get(await link.getAttribute('href'))
   expect(pdf.headers()['content-type']).toContain('application/pdf')
-  expect((await pdf.body()).equals(readFileSync('public/invoice-demo.pdf'))).toBe(true)
+  expect((await pdf.body()).equals(readFileSync('public/schet-DEMO-853933.pdf'))).toBe(true)
 })
 
 test('Ни один этап не выходит за ширину экрана', async ({ page }, info) => {
@@ -137,4 +137,24 @@ test('Ошибка загрузки и восстановление', async ({ p
   await page.unroute('**/order.json')
   await press(page.locator('main a'))
   await expect(page.locator('.total')).toHaveText('131 786 ₽')
+})
+
+test('Переход из сводки и выгрузка только нужного товара', async ({ page }) => {
+  await page.locator('#query').fill('sinikon')
+  await press(page.locator('#pendingItem'))
+  await expect(page.locator('#query')).toHaveValue('')
+  await expect(page.locator('tbody tr')).toHaveCount(1)
+  await expect(page.locator('[data-filter=pending]')).toHaveAttribute('aria-pressed', 'true')
+  const [file] = await Promise.all([page.waitForEvent('download'), press(page.locator('#export'))])
+  const csv = readFileSync(await file.path(), 'utf8')
+  expect(csv.trim().split(/\r?\n/)).toHaveLength(2)
+  expect(csv).toContain('Тройник DN160/110 45°')
+  expect(csv).not.toContain('DEMO-001')
+  await page.locator('#query').fill('sinikon')
+  await expect(page.locator('#export')).toBeDisabled()
+})
+
+test('Оригинал задания остаётся доступен для сверки', async ({ page }) => {
+  const response = await page.request.get('/invoice-demo.pdf')
+  expect((await response.body()).equals(readFileSync('public/invoice-demo.pdf'))).toBe(true)
 })
