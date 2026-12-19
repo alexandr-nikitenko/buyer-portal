@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta name="theme-color" content="#ffffff" />
+    <title>Заявка · Снаблайн</title>
+    <link rel="icon" href="/sign.svg" />
+    <script type="module" src="/src/main.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <div class="brand"><img src="/sign.svg" width="34" height="34" alt="" />Снаблайн</div>
+        <span class="caption">Кабинет покупателя</span>
+        <button id="company" aria-label="Реквизиты покупателя" aria-haspopup="dialog">
+          <span class="avatar">УП</span><span id="companyName"></span><i data-icon="down"></i>
+        </button>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="heading">
+        <h1>Заявка <span id="number"></span></h1>
+        <button id="copy" aria-label="Скопировать номер заявки" title="Скопировать номер заявки">
+          <i data-icon="copy"></i>
+        </button>
+        <div class="switcher">
+          <button id="demo" aria-controls="scenarios" aria-expanded="false">
+            <i data-icon="sliders"></i><span>Демо<span class="wide">-режим</span></span
+            ><i data-icon="down"></i>
+          </button>
+          <div id="scenarios" hidden><strong>Этап заявки</strong></div>
+        </div>
+      </div>
+      <div class="overview">
+        <section id="tracking" aria-live="polite" class="card"></section>
+        <section id="invoice" class="card" aria-label="Счёт и оплата"></section>
+      </div>
+      <section class="card list" aria-labelledby="positions">
+        <div class="tools">
+          <h2 id="positions">Позиции заявки</h2>
+          <div class="search">
+            <i data-icon="search"></i
+            ><input
+              id="query"
+              type="search"
+              placeholder="Название или артикул"
+              aria-label="Название или артикул"
+            /><button id="clear" hidden aria-label="Очистить поиск"><i data-icon="close"></i></button>
+          </div>
+        </div>
+        <div id="filters" role="group" aria-label="Фильтр по статусу"></div>
+        <div id="results"></div>
+        <span class="sr" role="status" id="found"></span>
+      </section>
+      <section id="details" class="card"></section>
+      <footer>Учебная заявка · Все реквизиты вымышлены. Счёт не предназначен для оплаты.</footer>
+    </main>
+    <dialog id="dialog" aria-labelledby="dialogTitle">
+      <form method="dialog">
+        <button aria-label="Закрыть"><i data-icon="close"></i></button>
+      </form>
+      <div id="content"></div>
+    </dialog>
+    <div id="notice" role="status"></div>
+    <noscript>Для просмотра заявки включите JavaScript в браузере.</noscript>
+  </body>
+</html>
