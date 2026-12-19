@@ -25,7 +25,7 @@ export function tracking(state) {
   const matching = state.step === 1
   const title = matching ? `Подобрано ${state.count} из ${state.items.length} позиций` : state.title
   const description = matching
-    ? 'Уточняем цену и срок отгрузки для <button id="pendingItem">тройника DN160/110</button>.'
+    ? 'Уточняем цену и срок отгрузки для <span class="reference"><button id="pendingItem">тройника DN160/110</button>.</span>'
     : state.description
   return `<ol aria-label="Обработка заявки">${track}</ol><h2>${title}</h2><p>${description} ${state.action}</p>`
 }

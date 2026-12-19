@@ -158,3 +158,15 @@ test('Оригинал задания остаётся доступен для �
   const response = await page.request.get('/invoice-demo.pdf')
   expect((await response.body()).equals(readFileSync('public/invoice-demo.pdf'))).toBe(true)
 })
+
+test('Точка остаётся на строке с названием тройника', async ({ page }, info) => {
+  if (info.project.name === 'desktop') await page.setViewportSize({ width: 1366, height: 900 })
+  await page.evaluate(() => document.fonts.ready)
+  const aligned = await page.locator('#pendingItem').evaluate((link) => {
+    const dot = document.createRange()
+    dot.setStart(link.nextSibling, 0)
+    dot.setEnd(link.nextSibling, 1)
+    return Math.abs(dot.getBoundingClientRect().top - link.getBoundingClientRect().top) < 5
+  })
+  expect(aligned).toBe(true)
+})

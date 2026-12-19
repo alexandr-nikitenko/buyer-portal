@@ -177,3 +177,7 @@ li svg {
   height: auto;
   display: block;
 }
+
+.reference {
+  white-space: nowrap;
+}
